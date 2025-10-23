@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ipni tort — Lampa yonadi 💡</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #0d1b1e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.6s ease;
+    user-select: none;
+  }
+
+  body.on {
+    background: radial-gradient(circle at center, #fff8cc 0%, #0d1b1e 100%);
+  }
+
+  .lamp {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .lamp img {
+    width: 140px;
+    filter: brightness(0.3);
+    transition: filter 0.4s ease;
+  }
+
+  .lamp.on img {
+    filter: brightness(1.6);
+  }
+
+  .cord {
+    width: 2px;
+    height: 120px;
+    background: #ccc;
+    position: relative;
+    cursor: grab;
+    margin-top: -10px;
+  }
+
+  .handle {
+    width: 16px;
+    height: 16px;
+    background: #aaa;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: transform 0.15s ease;
+  }
+
+  .lamp.on .handle {
+    background: gold;
+  }
+</style>
+</head>
+<body>
+
+<div class="lamp" id="lamp">
+  <img src="https://cdn-icons-png.flaticon.com/512/481/481650.png" alt="lampochka" />
+  <div class="cord">
+    <div class="handle" id="handle"></div>
+  </div>
+</div>
+
+<script>
+  const lamp = document.getElementById('lamp');
+  const handle = document.getElementById('handle');
+  const body = document.body;
+
+  let dragging = false;
+  let startY = 0;
+
+  function toggleLamp() {
+    lamp.classList.toggle('on');
+    body.classList.toggle('on');
+  }
+
+  handle.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    startY = e.clientY;
+    handle.setPointerCapture(e.pointerId);
+  });
+
+  document.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const diff = e.clientY - startY;
+    if (diff > 50) {
+      toggleLamp();
+      handle.style.transform = 'translate(-50%, 25px)';
+      setTimeout(() => handle.style.transform = 'translateX(-50%)', 200);
+      dragging = false;
+    }
+  });
+
+  document.addEventListener('pointerup', () => {
+    dragging = false;
+  });
+</script>
+
+</body>
+</html>
